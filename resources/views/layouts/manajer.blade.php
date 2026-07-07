@@ -174,33 +174,11 @@
             <i class="bi bi-grid-fill"></i>
             Dashboard
         </a>
-        <a href="{{ route('manajer.profile.show') }}"
-           class="sidebar-link {{ request()->routeIs('manajer.profile.*') ? 'active' : '' }}">
-            <i class="bi bi-person-circle"></i>
-            Profil Saya
+        <a href="{{ route('manajer.laporan.index') }}"
+           class="sidebar-link {{ request()->routeIs('manajer.laporan.*') ? 'active' : '' }}">
+            <i class="bi bi-journal-text"></i>
+            Laporan Transaksi
         </a>
-    </div>
-
-    <div class="sidebar-footer">
-        <a href="{{ route('manajer.profile.show') }}" class="d-flex align-items-center gap-2 mb-3 text-decoration-none"
-           style="transition:opacity 0.2s;" onmouseover="this.style.opacity='0.75'" onmouseout="this.style.opacity='1'">
-            <div style="width:32px;height:32px;background:var(--sidebar-active);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:0.8rem;font-weight:600;">
-                {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
-            </div>
-            <div>
-                <div style="color:white;font-size:0.8rem;font-weight:500;">{{ auth()->user()->name }}</div>
-                <div style="color:rgba(255,255,255,0.4);font-size:0.7rem;">
-                    <i class="bi bi-person-fill me-1"></i>Lihat Profil
-                </div>
-            </div>
-        </a>
-        <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button type="submit" class="btn btn-sm w-100 text-start"
-                    style="color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.07);border:none;border-radius:8px;padding:0.5rem 0.75rem;">
-                <i class="bi bi-box-arrow-left me-2"></i>Logout
-            </button>
-        </form>
     </div>
 </nav>
 
