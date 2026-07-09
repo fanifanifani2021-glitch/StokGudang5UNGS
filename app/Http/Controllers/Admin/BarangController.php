@@ -1,5 +1,4 @@
 <?php
-// Contribution by Jesika Anggellina
 
 namespace App\Http\Controllers\Admin;
 
@@ -11,6 +10,26 @@ use Illuminate\Http\Request;
 
 class BarangController extends Controller
 {
+    public function generateCode(Kategori $kategori)
+    {
+        // Ambil 3 huruf pertama kategori sebagai prefix (huruf besar)
+        $prefix = strtoupper(substr(preg_replace('/[^a-zA-Z]/', '', $kategori->nama_kategori), 0, 3));
+        if (strlen($prefix) < 3) {
+            $prefix = str_pad($prefix, 3, 'X');
+        }
+
+        // Cari jumlah barang dengan kategori ini untuk nomor urut
+        $count = Barang::where('kategori_id', $kategori->id)->count();
+        
+        do {
+            $count++;
+            $code = $prefix . '-' . str_pad($count, 3, '0', STR_PAD_LEFT);
+            $exists = Barang::where('kode_barang', $code)->exists();
+        } while ($exists);
+
+        return response()->json(['code' => $code]);
+    }
+
     public function index(Request $request)
     {
         $query = Barang::with(['kategori', 'supplier']);

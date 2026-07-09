@@ -1,4 +1,3 @@
-{{-- Contribution by Jesika Anggellina --}}
 @extends('layouts.admin')
 
 @section('title', 'Barang Keluar')
@@ -160,9 +159,10 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label fw-500">Tanggal Keluar <span class="text-danger">*</span></label>
-                            <input type="date" name="tanggal"
+                            <input type="date" id="tanggalKeluar" name="tanggal"
                                    class="form-control @error('tanggal') is-invalid @enderror"
                                    value="{{ old('tanggal', now()->toDateString()) }}" required>
+                            <div class="form-text text-muted"><i class="bi bi-info-circle me-1"></i>Hanya bisa diisi 3 hari ke belakang s/d hari ini.</div>
                             @error('tanggal') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
                     </div>
@@ -309,7 +309,20 @@
     @if($errors->any() && !old('_method'))
         const modalTambah = new bootstrap.Modal(document.getElementById('modalTambah'));
         modalTambah.show();
+    @elseif(request()->has('tambah'))
+        const modalTambah = new bootstrap.Modal(document.getElementById('modalTambah'));
+        modalTambah.show();
     @endif
+
+    // Limit kalender - hanya 3 hari ke belakang s/d hari ini
+    (function() {
+        const today = new Date();
+        const minDate = new Date(today);
+        minDate.setDate(today.getDate() - 3);
+        const fmt = d => d.toISOString().split('T')[0];
+        const el = document.getElementById('tanggalKeluar');
+        if (el) { el.min = fmt(minDate); el.max = fmt(today); }
+    })();
 </script>
 @endpush
 

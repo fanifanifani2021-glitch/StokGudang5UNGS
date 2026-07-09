@@ -1,4 +1,3 @@
-{{-- Contribution by Jesika Anggellina --}}
 @extends('layouts.admin')
 
 @section('title', 'Detail Barang')
