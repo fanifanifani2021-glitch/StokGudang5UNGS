@@ -1,5 +1,4 @@
 <?php
-// Contribution by Laura Cantika Sitompul
 
 namespace App\Http\Controllers\Admin;
 
