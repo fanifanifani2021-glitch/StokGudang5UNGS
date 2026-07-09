@@ -177,19 +177,19 @@
                 <h6 class="mb-0 fw-600"><i class="bi bi-lightning-fill text-warning me-2"></i>Aksi Cepat</h6>
             </div>
             <div class="p-3 d-flex flex-wrap gap-2">
-                <a href="{{ route('admin.barangs.create') }}" class="btn btn-primary btn-sm">
+                <a href="{{ route('admin.barangs.index') }}?tambah=1" class="btn btn-primary btn-sm">
                     <i class="bi bi-plus-circle me-1"></i>Tambah Barang
                 </a>
-                <a href="{{ route('admin.barang-masuks.create') }}" class="btn btn-success btn-sm">
+                <a href="{{ route('admin.barang-masuks.index') }}?tambah=1" class="btn btn-success btn-sm">
                     <i class="bi bi-box-arrow-in-down-right me-1"></i>Catat Barang Masuk
                 </a>
-                <a href="{{ route('admin.barang-keluars.create') }}" class="btn btn-danger btn-sm">
+                <a href="{{ route('admin.barang-keluars.index') }}?tambah=1" class="btn btn-danger btn-sm">
                     <i class="bi bi-box-arrow-up-right me-1"></i>Catat Barang Keluar
                 </a>
-                <a href="{{ route('admin.suppliers.create') }}" class="btn btn-outline-secondary btn-sm">
+                <a href="{{ route('admin.suppliers.index') }}?tambah=1" class="btn btn-outline-secondary btn-sm">
                     <i class="bi bi-truck-front me-1"></i>Tambah Supplier
                 </a>
-                <a href="{{ route('admin.kategoris.create') }}" class="btn btn-outline-secondary btn-sm">
+                <a href="{{ route('admin.kategoris.index') }}?tambah=1" class="btn btn-outline-secondary btn-sm">
                     <i class="bi bi-tags me-1"></i>Tambah Kategori
                 </a>
             </div>

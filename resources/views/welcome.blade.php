@@ -354,10 +354,17 @@
                     <span class="logo-sub">Warehouse System</span>
                 </div>
             </a>
-            <a href="{{ route('login') }}" class="btn-login">
-                <i class="bi bi-box-arrow-in-right"></i>
-                Login
-            </a>
+            @auth
+                <a href="{{ Auth::user()->role === 'admin' ? route('admin.dashboard') : route('manajer.dashboard') }}" class="btn-login">
+                    <i class="bi bi-speedometer2"></i>
+                    Dashboard
+                </a>
+            @else
+                <a href="{{ route('login') }}" class="btn-login">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                    Login
+                </a>
+            @endauth
         </nav>
 
         {{-- Hero --}}
@@ -377,10 +384,17 @@
             </p>
 
             <div class="hero-cta">
-                <a href="{{ route('login') }}" class="btn-cta-primary">
-                    <i class="bi bi-grid-fill"></i>
-                    Mulai Sekarang
-                </a>
+                @auth
+                    <a href="{{ Auth::user()->role === 'admin' ? route('admin.dashboard') : route('manajer.dashboard') }}" class="btn-cta-primary">
+                        <i class="bi bi-speedometer2"></i>
+                        Ke Dashboard
+                    </a>
+                @else
+                    <a href="{{ route('login') }}" class="btn-cta-primary">
+                        <i class="bi bi-grid-fill"></i>
+                        Mulai Sekarang
+                    </a>
+                @endauth
                 <a href="#" class="btn-cta-secondary">
                     <i class="bi bi-info-circle"></i>
                     Pelajari Lebih

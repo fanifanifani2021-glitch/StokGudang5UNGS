@@ -129,10 +129,10 @@
                     <div class="row g-3">
                         <div class="col-md-6">
                             <label class="form-label fw-500">Kode Barang <span class="text-danger">*</span></label>
-                            <input type="text" name="kode_barang"
+                            <input type="text" id="add_kode" name="kode_barang"
                                    class="form-control @error('kode_barang') is-invalid @enderror"
                                    value="{{ old('kode_barang') }}"
-                                   placeholder="Contoh: ELK-001" required>
+                                   placeholder="Otomatis terisi setelah pilih kategori" readonly required>
                             @error('kode_barang') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
                         <div class="col-md-6">
@@ -145,7 +145,7 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label fw-500">Kategori <span class="text-danger">*</span></label>
-                            <select name="kategori_id" class="form-select @error('kategori_id') is-invalid @enderror" required>
+                            <select id="add_kategori" name="kategori_id" class="form-select @error('kategori_id') is-invalid @enderror" required>
                                 <option value="">— Pilih Kategori —</option>
                                 @foreach($kategoris as $kat)
                                     <option value="{{ $kat->id }}" {{ old('kategori_id') == $kat->id ? 'selected' : '' }}>
@@ -157,10 +157,12 @@
                         </div>
                         <div class="col-md-6">
                             <label class="form-label fw-500">Supplier</label>
-                            <select name="supplier_id" class="form-select @error('supplier_id') is-invalid @enderror">
+                            <select id="add_supplier" name="supplier_id" class="form-select @error('supplier_id') is-invalid @enderror">
                                 <option value="">— Tidak Ada —</option>
                                 @foreach($suppliers as $sup)
-                                    <option value="{{ $sup->id }}" {{ old('supplier_id') == $sup->id ? 'selected' : '' }}>
+                                    <option value="{{ $sup->id }}"
+                                        data-kategori="{{ $sup->kategori_id }}"
+                                        {{ old('supplier_id') == $sup->id ? 'selected' : '' }}>
                                         {{ $sup->nama_supplier }}
                                     </option>
                                 @endforeach
@@ -179,7 +181,7 @@
                             <input type="text" name="satuan"
                                    class="form-control @error('satuan') is-invalid @enderror"
                                    value="{{ old('satuan') }}"
-                                   placeholder="pcs, kg, rim, unit" required>
+                                   placeholder="Contoh: pcs, unit, box" required>
                             @error('satuan') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
                     </div>
@@ -232,7 +234,10 @@
                             <select id="edit_supplier" name="supplier_id" class="form-select">
                                 <option value="">— Tidak Ada —</option>
                                 @foreach($suppliers as $sup)
-                                    <option value="{{ $sup->id }}">{{ $sup->nama_supplier }}</option>
+                                    <option value="{{ $sup->id }}"
+                                        data-kategori="{{ $sup->kategori_id }}">
+                                        {{ $sup->nama_supplier }}
+                                    </option>
                                 @endforeach
                             </select>
                         </div>
@@ -288,15 +293,73 @@
 
 @push('scripts')
 <script>
-    document.querySelectorAll('.btn-edit').forEach(btn => {
-        btn.addEventListener('click', function () {
-            document.getElementById('edit_kode').value        = this.dataset.kode;
-            document.getElementById('edit_nama').value        = this.dataset.nama;
-            document.getElementById('edit_stok').value        = this.dataset.stok;
-            document.getElementById('edit_satuan').value      = this.dataset.satuan;
-            document.getElementById('edit_kategori').value    = this.dataset.kategori;
-            document.getElementById('edit_supplier').value    = this.dataset.supplier || '';
-            document.getElementById('formEdit').action        = `/admin/barangs/${this.dataset.id}`;
+    // Script untuk Auto-Generate Kode Barang di Modal Tambah
+    document.addEventListener('DOMContentLoaded', function() {
+        const addKategoriSelect = document.getElementById('add_kategori');
+        const addKodeInput = document.getElementById('add_kode');
+        const addSupplierSelect = document.getElementById('add_supplier');
+
+        // Fungsi filter supplier berdasarkan kategori
+        function filterSupplier(kategoriId, supplierSelect, selectedVal = '') {
+            const options = supplierSelect.querySelectorAll('option');
+            let hasVisible = false;
+            options.forEach(opt => {
+                if (!opt.value) return; // skip placeholder
+                const katOpt = opt.dataset.kategori;
+                if (!kategoriId || !katOpt || katOpt === kategoriId) {
+                    opt.style.display = '';
+                    hasVisible = true;
+                } else {
+                    opt.style.display = 'none';
+                    if (opt.value === supplierSelect.value) {
+                        supplierSelect.value = '';
+                    }
+                }
+            });
+            // Auto-select jika hanya 1 supplier yang cocok
+            const visibleOpts = [...options].filter(o => o.value && o.style.display !== 'none');
+            if (visibleOpts.length === 1) {
+                supplierSelect.value = visibleOpts[0].value;
+            } else if (selectedVal) {
+                supplierSelect.value = selectedVal;
+            }
+        }
+
+        if (addKategoriSelect && addKodeInput) {
+            addKategoriSelect.addEventListener('change', function() {
+                const kategoriId = this.value;
+
+                // Auto-generate kode
+                if (kategoriId) {
+                    addKodeInput.value = 'Loading...';
+                    fetch(`/admin/barangs/generate-code/${kategoriId}`)
+                        .then(response => response.json())
+                        .then(data => { addKodeInput.value = data.code; })
+                        .catch(() => { addKodeInput.value = ''; });
+                } else {
+                    addKodeInput.value = '';
+                }
+
+                // Filter supplier
+                if (addSupplierSelect) {
+                    filterSupplier(kategoriId, addSupplierSelect);
+                }
+            });
+        }
+
+        // Filter supplier saat modal edit dibuka
+        document.querySelectorAll('.btn-edit').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.getElementById('edit_kode').value        = this.dataset.kode;
+                document.getElementById('edit_nama').value        = this.dataset.nama;
+                document.getElementById('edit_stok').value        = this.dataset.stok;
+                document.getElementById('edit_satuan').value      = this.dataset.satuan;
+                document.getElementById('edit_kategori').value    = this.dataset.kategori;
+                document.getElementById('formEdit').action        = `/admin/barangs/${this.dataset.id}`;
+
+                const editSupplier = document.getElementById('edit_supplier');
+                filterSupplier(this.dataset.kategori, editSupplier, this.dataset.supplier || '');
+            });
         });
     });
 
@@ -308,6 +371,9 @@
     });
 
     @if($errors->any() && !old('_method'))
+        const modalTambah = new bootstrap.Modal(document.getElementById('modalTambah'));
+        modalTambah.show();
+    @elseif(request()->has('tambah'))
         const modalTambah = new bootstrap.Modal(document.getElementById('modalTambah'));
         modalTambah.show();
     @endif

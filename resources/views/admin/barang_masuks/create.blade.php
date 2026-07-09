@@ -89,6 +89,7 @@
                             <input type="date" id="tanggal" name="tanggal"
                                    class="form-control @error('tanggal') is-invalid @enderror"
                                    value="{{ old('tanggal', now()->toDateString()) }}">
+                            <div class="form-text text-muted"><i class="bi bi-info-circle me-1"></i>Hanya bisa diisi 3 hari ke belakang s/d hari ini.</div>
                             @error('tanggal')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -119,3 +120,22 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    // Poin 3: Limit kalender - hanya 3 hari ke belakang s/d hari ini
+    document.addEventListener('DOMContentLoaded', function () {
+        const today = new Date();
+        const minDate = new Date(today);
+        minDate.setDate(today.getDate() - 3);
+
+        const fmt = d => d.toISOString().split('T')[0];
+
+        const tanggalInput = document.getElementById('tanggal');
+        if (tanggalInput) {
+            tanggalInput.min = fmt(minDate);
+            tanggalInput.max = fmt(today);
+        }
+    });
+</script>
+@endpush

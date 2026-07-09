@@ -207,8 +207,10 @@
         });
     });
 
-    // Buka modal tambah otomatis jika ada error validasi (setelah submit gagal)
     @if($errors->any() && !old('_method'))
+        const modalTambah = new bootstrap.Modal(document.getElementById('modalTambah'));
+        modalTambah.show();
+    @elseif(request()->has('tambah'))
         const modalTambah = new bootstrap.Modal(document.getElementById('modalTambah'));
         modalTambah.show();
     @endif

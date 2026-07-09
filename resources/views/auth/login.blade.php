@@ -209,7 +209,7 @@
             </button>
         </form>
 
-        <a href="#" class="lost-password">Lost password?</a>
+
     </div>
 </div>
 

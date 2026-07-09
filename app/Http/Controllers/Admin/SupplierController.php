@@ -40,11 +40,11 @@ class SupplierController extends Controller
             'nama_supplier' => 'required|string|max:150',
             'kategori_id'   => 'nullable|exists:kategoris,id',
             'alamat'        => 'nullable|string',
-            'telepon'       => 'nullable|string|max:20',
+            'telepon'       => 'nullable|numeric',
         ], [
             'nama_supplier.required' => 'Nama supplier wajib diisi.',
             'nama_supplier.max'      => 'Nama supplier maksimal 150 karakter.',
-            'telepon.max'            => 'Nomor telepon maksimal 20 karakter.',
+            'telepon.numeric'        => 'Nomor telepon hanya boleh berisi angka.',
         ]);
 
         Supplier::create($request->only('nama_supplier', 'kategori_id', 'alamat', 'telepon'));
@@ -70,11 +70,11 @@ class SupplierController extends Controller
             'nama_supplier' => 'required|string|max:150',
             'kategori_id'   => 'nullable|exists:kategoris,id',
             'alamat'        => 'nullable|string',
-            'telepon'       => 'nullable|string|max:20',
+            'telepon'       => 'nullable|numeric',
         ], [
             'nama_supplier.required' => 'Nama supplier wajib diisi.',
             'nama_supplier.max'      => 'Nama supplier maksimal 150 karakter.',
-            'telepon.max'            => 'Nomor telepon maksimal 20 karakter.',
+            'telepon.numeric'        => 'Nomor telepon hanya boleh berisi angka.',
         ]);
 
         $supplier->update($request->only('nama_supplier', 'kategori_id', 'alamat', 'telepon'));

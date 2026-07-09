@@ -39,7 +39,7 @@
 
                     <div class="col-md-6">
                         <label class="form-label fw-500">No. HP</label>
-                        <input type="tel" name="no_hp"
+                        <input type="number" name="no_hp"
                                class="form-control @error('no_hp') is-invalid @enderror"
                                value="{{ old('no_hp', $user->no_hp) }}"
                                placeholder="08xx-xxxx-xxxx">

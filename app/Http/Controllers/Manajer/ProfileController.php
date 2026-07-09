@@ -28,7 +28,7 @@ class ProfileController extends Controller
         $rules = [
             'name'   => 'required|string|max:150',
             'email'  => 'required|email|max:150|unique:users,email,' . $user->id,
-            'no_hp'  => 'nullable|string|max:20',
+            'no_hp'  => 'nullable|numeric',
             'alamat' => 'nullable|string|max:500',
         ];
 
@@ -41,6 +41,7 @@ class ProfileController extends Controller
             'name.required'      => 'Nama wajib diisi.',
             'email.required'     => 'Email wajib diisi.',
             'email.unique'       => 'Email sudah digunakan akun lain.',
+            'no_hp.numeric'      => 'Nomor HP hanya boleh berisi angka.',
             'password.min'       => 'Password minimal 6 karakter.',
             'password.confirmed' => 'Konfirmasi password tidak cocok.',
         ]);

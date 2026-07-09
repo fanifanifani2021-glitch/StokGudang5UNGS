@@ -49,7 +49,7 @@ class LoginController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')->with('success', 'Anda telah berhasil logout.');
+        return redirect()->route('landing')->with('success', 'Anda telah berhasil logout.');
     }
 
     private function redirectBasedOnRole($user)

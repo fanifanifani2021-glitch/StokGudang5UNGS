@@ -166,10 +166,10 @@
                     </div>
                     <div class="mb-1">
                         <label class="form-label fw-500">Nomor Telepon</label>
-                        <input type="tel" name="telepon"
+                        <input type="number" name="telepon"
                                class="form-control @error('telepon') is-invalid @enderror"
                                value="{{ old('telepon') }}"
-                               placeholder="021-5551234">
+                               placeholder="Contoh: 08123456789">
                         @error('telepon') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
                 </div>
@@ -217,7 +217,7 @@
                     </div>
                     <div class="mb-1">
                         <label class="form-label fw-500">Nomor Telepon</label>
-                        <input type="tel" id="edit_telepon" name="telepon" class="form-control">
+                        <input type="number" id="edit_telepon" name="telepon" class="form-control" placeholder="Contoh: 08123456789">
                     </div>
                 </div>
                 <div class="modal-footer border-0" style="padding:0.75rem 1.5rem 1.5rem;">
@@ -279,6 +279,9 @@
     });
 
     @if($errors->any() && !old('_method'))
+        const modalTambah = new bootstrap.Modal(document.getElementById('modalTambah'));
+        modalTambah.show();
+    @elseif(request()->has('tambah'))
         const modalTambah = new bootstrap.Modal(document.getElementById('modalTambah'));
         modalTambah.show();
     @endif

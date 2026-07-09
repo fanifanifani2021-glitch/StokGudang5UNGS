@@ -33,6 +33,10 @@ Route::post('/logout', [LoginController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
+// Tambahkan GET logout untuk kemudahan testing client
+Route::get('/logout', [LoginController::class, 'logout'])
+    ->middleware('auth');
+
 // ─── Admin Routes ──────────────────────────────────────────────────────────────
 Route::prefix('admin')
     ->name('admin.')
@@ -46,6 +50,7 @@ Route::prefix('admin')
         Route::resource('kategoris', KategoriController::class);
 
         // Barang CRUD
+        Route::get('barangs/generate-code/{kategori}', [BarangController::class, 'generateCode'])->name('barangs.generate-code');
         Route::resource('barangs', BarangController::class);
 
         // Supplier CRUD
@@ -61,6 +66,9 @@ Route::prefix('admin')
         Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
         Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
+
+        // Laporan
+        Route::get('/laporan', [App\Http\Controllers\Admin\LaporanController::class, 'index'])->name('laporan.index');
     });
 
 // ─── Manajer Routes ────────────────────────────────────────────────────────────
@@ -76,4 +84,7 @@ Route::prefix('manajer')
         Route::get('/profile', [ManajerProfileController::class, 'show'])->name('profile.show');
         Route::get('/profile/edit', [ManajerProfileController::class, 'edit'])->name('profile.edit');
         Route::put('/profile', [ManajerProfileController::class, 'update'])->name('profile.update');
+
+        // Laporan (Re-use Admin Controller)
+        Route::get('/laporan', [App\Http\Controllers\Admin\LaporanController::class, 'index'])->name('laporan.index');
     });
